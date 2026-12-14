@@ -97,7 +97,9 @@ gh hp https://github.com/jayqi/gh-htmlpreview/blob/main/demo/index.html
 
 The whole repository at that commit is servable from the HTTP server's root, so relative links (`../index.html`) and root-relative links (`/docs/other.html`) resolve the way they would on GitHub Pages serving from the repository root. Following links from the previewed page to other HTML files in the repository works as a result, but it's best effort: a link to a directory needs a trailing slash (`articles/`) to serve its `index.html`.
 
-Root-relative links assume the site's root is the repository's root. A site built into a subdirectory, such as `site/` or `docs/_build/html/`, works only if its links are relative. Links that leave off both the trailing slash and `.html` (`/about`) won't resolve.
+Root-relative links in the preview start at the repository root. A site built into a subdirectory, such as `site/` or `docs/_build/html/`, works only if its links are relative. Links that leave off both the trailing slash and `.html` (`/about`) won't resolve.
+
+A [GitHub Pages project site](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#types-of-github-pages-sites) is usually mounted under `/<repository>/`. For an `index.html` with a sibling `assets/` directory, `/assets/report.css` may work locally and return 404 on the project site. Use `assets/report.css` or configure the builder for the project's base path. After publishing, open the public URL in a fresh private window or [separate browser profile](https://cloudbrowser.tv/browser-in-browser) and check the asset requests. Keep private artifacts in the local preview.
 
 ### Authentication
 
